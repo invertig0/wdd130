@@ -99,26 +99,62 @@ main {
   margin-top: 0;
 }
 
-#wwr, #ice {
+/* Preview cards (WWR + ICE) */
+.preview-row {
+  display: flex;
+  gap: 2%;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.preview-card {
   background-color: white;
   padding: 20px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   display: inline-block;
   width: 45%;
-  vertical-align: top;
   box-sizing: border-box;
-  margin-bottom: 32px;
+  text-align: left;
+  text-decoration: none;
+  color: #111111;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-#wwr {
-  margin-right: 2%;
-}
-
-#wwr h3, #ice h3 {
+.preview-card h3 {
   font-family: 'Poppins', sans-serif;
   color: #7b4b9a;
   margin-top: 0;
+}
+
+.preview-card p {
+  margin-bottom: 16px;
+}
+
+.preview-link {
+  display: inline-block;
+  color: #7b4b9a;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(123, 75, 154, 0.15);
+  border-color: #7b4b9a;
+}
+
+.preview-card:hover .preview-link {
+  color: #5e3878;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 700px) {
+  .preview-card {
+    width: 100%;
+    margin-bottom: 16px;
+  }
 }
 
 footer {
@@ -135,5 +171,67 @@ footer a {
 }
 
 footer a:hover {
+  color: white;
+}
+
+/* ICE Page Styles */
+.ice-intro {
+  background-color: white;
+  padding: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.ice-intro h2 {
+  font-family: 'Poppins', sans-serif;
+  margin-top: 0;
+  color: #7b4b9a;
+}
+
+.ice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.ice-card {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.ice-card h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #7b4b9a;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.ice-card p {
+  flex-grow: 1;
+  margin-bottom: 16px;
+}
+
+.ice-link {
+  display: inline-block;
+  background-color: #7b4b9a;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  align-self: flex-start;
+  transition: background-color 0.2s;
+}
+
+.ice-link:hover {
+  background-color: #5e3878;
   color: white;
 }
